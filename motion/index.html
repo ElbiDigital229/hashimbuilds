@@ -1,3 +1,5 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Motion — Hashim</title>
 <meta name="description" content="Motion graphics by Hashim: launch films, logo stings, explainers and social reels.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -94,6 +96,14 @@ h1 em{font-style:italic}
 .reel:hover .frame{transform:translateY(-3px)}
 .frame .grain{position:absolute;inset:0;width:100%;height:100%;display:block}
 .frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.frame.shot{background:var(--field)}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.frame.shot::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;z-index:1;
+  background:linear-gradient(to top,rgba(10,14,20,.4),rgba(10,14,20,0))}
+.frame.shot .play{background:rgba(20,24,32,.35);opacity:0;transition:opacity .25s,transform .25s,background .25s}
+.reel:hover .frame.shot .play,.reel:focus-visible .frame.shot .play{opacity:1}
+@media (hover:none){.frame.shot .play{opacity:1}}
+.frame video{transition:opacity .25s}
 .frame .lbl{position:absolute;left:clamp(16px,2.4vw,24px);bottom:clamp(14px,2vw,20px);z-index:2;
   font-family:var(--mono);font-size:12.5px;line-height:1.4;text-transform:uppercase;letter-spacing:.06em;
   color:rgba(255,255,255,.92);text-shadow:0 1px 8px rgba(20,20,60,.34)}
@@ -204,13 +214,22 @@ footer{width:100%;display:flex;align-items:center;justify-content:center;
   -->
   <div class="reels" id="reels">
 
-    <button type="button" class="reel" data-type="launch" data-title="Launch film" data-src="" data-preview="">
-      <div class="frame m1">
-        <svg class="grain" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="transparent" filter="url(#mg-grain)" style="mix-blend-mode:soft-light"></rect></svg>
+    <button type="button" class="reel" data-type="launch" data-title="Where it all comes together" data-src="/motion/media/levo.mp4" data-preview="/motion/media/levo-preview.mp4">
+      <div class="frame shot">
+        <img src="/motion/media/levo.jpg" alt="" loading="lazy" width="640" height="360">
         <span class="play" aria-hidden="true"></span>
-        <span class="lbl">Placeholder</span><span class="lbl dur">0:45</span>
+        <span class="lbl">Levo</span><span class="lbl dur">0:36</span>
       </div>
-      <div class="rmeta"><h3>Launch film</h3><span>Launch · 2026</span></div>
+      <div class="rmeta"><h3>Where it all comes together</h3><span>Levo · Product promo</span></div>
+    </button>
+
+    <button type="button" class="reel" data-type="explainer" data-title="Explaining speech AI" data-src="/motion/media/dg.mp4" data-preview="/motion/media/dg-preview.mp4">
+      <div class="frame shot">
+        <img src="/motion/media/dg.jpg" alt="" loading="lazy" width="640" height="360">
+        <span class="play" aria-hidden="true"></span>
+        <span class="lbl">Deepgram</span><span class="lbl dur">2:10</span>
+      </div>
+      <div class="rmeta"><h3>Explaining speech AI</h3><span>Deepgram · Explainer</span></div>
     </button>
 
     <button type="button" class="reel" data-type="brand" data-title="Logo sting" data-src="" data-preview="">
@@ -220,15 +239,6 @@ footer{width:100%;display:flex;align-items:center;justify-content:center;
         <span class="lbl">Placeholder</span><span class="lbl dur">0:08</span>
       </div>
       <div class="rmeta"><h3>Logo sting</h3><span>Brand · 2026</span></div>
-    </button>
-
-    <button type="button" class="reel" data-type="explainer" data-title="Product explainer" data-src="" data-preview="">
-      <div class="frame m3">
-        <svg class="grain" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="transparent" filter="url(#mg-grain)" style="mix-blend-mode:soft-light"></rect></svg>
-        <span class="play" aria-hidden="true"></span>
-        <span class="lbl">Placeholder</span><span class="lbl dur">1:30</span>
-      </div>
-      <div class="rmeta"><h3>Product explainer</h3><span>Explainer · 2026</span></div>
     </button>
 
     <button type="button" class="reel" data-type="social" data-title="Social reel" data-src="" data-preview="">
