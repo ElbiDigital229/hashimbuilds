@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Motion — Hashim</title>
-<meta name="description" content="Motion graphics by Hashim: launch films, logo stings, explainers and social reels.">
+<meta name="description" content="Motion graphics by Hashim: product promos and explainers for Levo, Deepgram and Riotters.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -197,20 +197,17 @@ footer{width:100%;display:flex;align-items:center;justify-content:center;
 
   <div class="rowgrid">
     <h1>Motion, built<br>like <em>software</em>.</h1>
-    <p class="lede">Launch films, logo stings, explainers and social reels, animated in code so every frame can be versioned, re-cut and re-rendered.</p>
+    <p class="lede">Product promos and explainers for software companies.</p>
   </div>
 
   <div class="filters" role="group" aria-label="Filter by type">
     <button type="button" data-f="all" aria-pressed="true">All</button>
     <button type="button" data-f="launch" aria-pressed="false">Launch</button>
-    <button type="button" data-f="brand" aria-pressed="false">Brand</button>
     <button type="button" data-f="explainer" aria-pressed="false">Explainer</button>
-    <button type="button" data-f="social" aria-pressed="false">Social</button>
   </div>
 
   <!--
-    Each tile: set data-src to the MP4 (and optionally data-preview to a short muted loop
-    shown on hover). Empty data-src = placeholder; the player says "coming soon".
+    Each tile: data-src = the MP4, data-preview = a short muted loop shown on hover.
   -->
   <div class="reels" id="reels">
 
@@ -232,40 +229,13 @@ footer{width:100%;display:flex;align-items:center;justify-content:center;
       <div class="rmeta"><h3>Explaining speech AI</h3><span>Deepgram · Explainer</span></div>
     </button>
 
-    <button type="button" class="reel" data-type="brand" data-title="Logo sting" data-src="" data-preview="">
-      <div class="frame m2">
-        <svg class="grain" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="transparent" filter="url(#mg-grain)" style="mix-blend-mode:soft-light"></rect></svg>
+    <button type="button" class="reel" data-type="launch" data-title="Cloud, on autopilot" data-src="/motion/media/riotters.mp4" data-preview="/motion/media/riotters-preview.mp4">
+      <div class="frame shot">
+        <img src="/motion/media/riotters.jpg" alt="" loading="lazy" width="640" height="360">
         <span class="play" aria-hidden="true"></span>
-        <span class="lbl">Placeholder</span><span class="lbl dur">0:08</span>
+        <span class="lbl">Riotters</span><span class="lbl dur">0:13</span>
       </div>
-      <div class="rmeta"><h3>Logo sting</h3><span>Brand · 2026</span></div>
-    </button>
-
-    <button type="button" class="reel" data-type="social" data-title="Social reel" data-src="" data-preview="">
-      <div class="frame m4">
-        <svg class="grain" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="transparent" filter="url(#mg-grain)" style="mix-blend-mode:soft-light"></rect></svg>
-        <span class="play" aria-hidden="true"></span>
-        <span class="lbl">Placeholder</span><span class="lbl dur">0:20</span>
-      </div>
-      <div class="rmeta"><h3>Social reel</h3><span>Social · 2026</span></div>
-    </button>
-
-    <button type="button" class="reel" data-type="explainer" data-title="UI walkthrough" data-src="" data-preview="">
-      <div class="frame m5">
-        <svg class="grain" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="transparent" filter="url(#mg-grain)" style="mix-blend-mode:soft-light"></rect></svg>
-        <span class="play" aria-hidden="true"></span>
-        <span class="lbl">Placeholder</span><span class="lbl dur">1:05</span>
-      </div>
-      <div class="rmeta"><h3>UI walkthrough</h3><span>Explainer · 2026</span></div>
-    </button>
-
-    <button type="button" class="reel" data-type="brand" data-title="Kinetic type" data-src="" data-preview="">
-      <div class="frame m6">
-        <svg class="grain" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="transparent" filter="url(#mg-grain)" style="mix-blend-mode:soft-light"></rect></svg>
-        <span class="play" aria-hidden="true"></span>
-        <span class="lbl">Placeholder</span><span class="lbl dur">0:30</span>
-      </div>
-      <div class="rmeta"><h3>Kinetic type</h3><span>Brand · 2026</span></div>
+      <div class="rmeta"><h3>Cloud, on autopilot</h3><span>Riotters · Product teaser</span></div>
     </button>
 
   </div>
