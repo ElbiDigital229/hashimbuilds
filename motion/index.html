@@ -1,0 +1,350 @@
+<title>Motion — Hashim</title>
+<meta name="description" content="Motion graphics by Hashim: launch films, logo stings, explainers and social reels.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<style>
+:root{
+  --ground:#FAFCFD; --fg:#32404F; --muted:rgba(50,64,79,0.584);
+  --hairline:rgba(50,64,79,0.10); --hairline-2:rgba(50,64,79,0.20);
+  --accent:#E65F2E; --card:#FFFFFF; --field:#EDF2FB; --btn:#3B7DED;
+  --navy:#22407C;
+  --serif:'Source Serif 4',Georgia,'Times New Roman',serif;
+  --sans:'Geist','Helvetica Neue',Helvetica,Arial,sans-serif;
+  --mono:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ground:#12161C; --fg:#DCE3EA; --muted:rgba(220,227,234,0.60);
+    --hairline:rgba(220,227,234,0.12); --hairline-2:rgba(220,227,234,0.24);
+    --accent:#F4784C; --card:#1B222B; --field:#232C38; --btn:#4B86EE; --navy:#1D3568;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#12161C; --fg:#DCE3EA; --muted:rgba(220,227,234,0.60);
+  --hairline:rgba(220,227,234,0.12); --hairline-2:rgba(220,227,234,0.24);
+  --accent:#F4784C; --card:#1B222B; --field:#232C38; --btn:#4B86EE; --navy:#1D3568;
+}
+
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--fg);font-family:var(--sans);
+  font-size:15px;line-height:22.5px;margin:0;-webkit-font-smoothing:antialiased}
+
+/* ---------- top nav (same as homepage) ---------- */
+.topbar{display:flex;justify-content:center;align-items:center;padding:20px 24px;gap:24px;
+  position:relative;background:var(--ground);border-bottom:1px solid var(--hairline);
+  min-height:32px;z-index:50}
+@media (min-width:1024px){.topbar{height:64px}}
+.topbar-in{max-width:1800px;width:100%;display:flex;align-items:center;gap:24px;position:relative}
+.brand{display:flex;flex-direction:column;gap:0;text-decoration:none;flex:1;min-width:0}
+@media (min-width:640px){.brand{flex-direction:row;align-items:center;gap:16px}}
+.brand .nm{font-family:var(--mono);font-size:15px;line-height:22.5px;font-weight:500;
+  text-transform:uppercase;color:var(--fg);margin:0;white-space:nowrap}
+.brand .rl{font-family:var(--mono);font-size:15px;line-height:22.5px;font-weight:400;
+  text-transform:uppercase;color:var(--muted);margin:0;white-space:nowrap}
+.topnav{display:none;gap:32px;align-items:center;justify-content:flex-end}
+@media (min-width:768px){.topnav{display:flex}}
+.topnav a{font-family:var(--mono);font-size:15px;line-height:22.5px;text-transform:uppercase;
+  color:var(--muted);text-decoration:none;transition:color .2s}
+.topnav a:hover,.topnav a:focus-visible{color:var(--accent)}
+.topnav a[aria-current="page"]{color:var(--accent)}
+.burger{display:flex;align-items:center;justify-content:center;background:none;border:0;padding:0;
+  color:var(--fg);cursor:pointer;width:24px;height:24px;margin-left:auto}
+@media (min-width:768px){.burger{display:none}}
+.burger span{display:block;width:20px;height:1.5px;background:currentColor;position:relative}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:20px;height:1.5px;background:currentColor}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+.mobnav{position:absolute;left:0;right:0;top:100%;z-index:60;padding:24px;
+  border-bottom:1px solid var(--hairline);background:var(--ground);
+  display:flex;flex-direction:column;gap:12px;
+  transition:opacity .3s ease-in-out,transform .3s ease-in-out;
+  opacity:0;transform:translateY(-8px);pointer-events:none}
+.mobnav.open{opacity:1;transform:none;pointer-events:auto}
+@media (min-width:768px){.mobnav{display:none}}
+.mobnav a{font-family:var(--mono);font-size:15px;text-transform:uppercase;color:var(--muted);text-decoration:none}
+
+/* ---------- shell ---------- */
+.shell{padding:0 24px;min-height:100vh}
+@media (max-width:639px){.shell{padding:0 16px}}
+main{max-width:1800px;margin:0 auto}
+.rowgrid{display:grid;grid-template-columns:1fr;gap:24px;padding:26px 0 40px}
+@media (min-width:1024px){.rowgrid{grid-template-columns:1fr 1fr;gap:24px;padding:14vh 0 56px}}
+
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(34px,5.4vw,56px);
+  line-height:1.107;letter-spacing:-0.02em;color:var(--fg);margin:0}
+h1 em{font-style:italic}
+.lede{align-self:end;max-width:46ch;margin:0;color:var(--muted);font-size:17px;line-height:26px}
+
+/* ---------- filter ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:8px 24px;padding:0 0 20px;border-bottom:1px solid var(--hairline);margin-bottom:24px}
+.filters button{font-family:var(--mono);font-size:15px;line-height:22.5px;text-transform:uppercase;
+  color:var(--muted);background:none;border:0;padding:0;cursor:pointer;transition:color .2s}
+.filters button:hover,.filters button[aria-pressed="true"]{color:var(--accent)}
+
+/* ---------- reel grid ---------- */
+.reels{display:grid;grid-template-columns:1fr;gap:32px 24px;padding:0 0 48px}
+@media (min-width:640px){.reels{grid-template-columns:1fr 1fr}}
+@media (min-width:1200px){.reels{grid-template-columns:1fr 1fr 1fr}}
+.reel{display:flex;flex-direction:column;gap:12px;background:none;border:0;padding:0;
+  text-align:left;color:inherit;font:inherit;cursor:pointer}
+.reel[hidden]{display:none}
+.frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;
+  transition:transform .35s cubic-bezier(.2,.7,.3,1)}
+.reel:hover .frame{transform:translateY(-3px)}
+.frame .grain{position:absolute;inset:0;width:100%;height:100%;display:block}
+.frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.frame .lbl{position:absolute;left:clamp(16px,2.4vw,24px);bottom:clamp(14px,2vw,20px);z-index:2;
+  font-family:var(--mono);font-size:12.5px;line-height:1.4;text-transform:uppercase;letter-spacing:.06em;
+  color:rgba(255,255,255,.92);text-shadow:0 1px 8px rgba(20,20,60,.34)}
+.frame .dur{left:auto;right:clamp(16px,2.4vw,24px);font-variant-numeric:tabular-nums}
+.play{position:absolute;left:50%;top:50%;z-index:2;width:56px;height:56px;margin:-28px 0 0 -28px;
+  border-radius:50%;background:rgba(255,255,255,.16);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  border:1px solid rgba(255,255,255,.45);display:flex;align-items:center;justify-content:center;
+  transition:transform .25s,background .25s}
+.play::after{content:"";margin-left:4px;border-style:solid;border-width:9px 0 9px 15px;
+  border-color:transparent transparent transparent #fff}
+.reel:hover .play{transform:scale(1.08);background:var(--accent);border-color:var(--accent)}
+.rmeta{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.rmeta h3{font-family:var(--serif);font-weight:400;font-size:17px;line-height:25.5px;
+  letter-spacing:-0.01em;color:var(--fg);margin:0;transition:color .2s}
+.reel:hover .rmeta h3{color:var(--accent)}
+.rmeta span{font-family:var(--mono);font-size:15px;line-height:22.5px;text-transform:uppercase;
+  color:var(--muted);white-space:nowrap}
+
+.m1{background:linear-gradient(90deg,hsl(14,88%,52%) 0%,hsl(34,96%,72%) 100%)}
+.m2{background:linear-gradient(90deg,hsl(228,72%,34%) 0%,hsl(206,82%,66%) 100%)}
+.m3{background:linear-gradient(90deg,hsl(0,0%,14%) 0%,hsl(0,0%,46%) 100%)}
+.m4{background:linear-gradient(90deg,hsl(318,72%,44%) 0%,hsl(276,80%,74%) 100%)}
+.m5{background:linear-gradient(90deg,hsl(160,62%,26%) 0%,hsl(140,48%,62%) 100%)}
+.m6{background:linear-gradient(90deg,hsl(45,92%,48%) 0%,hsl(52,96%,78%) 100%)}
+
+/* ---------- player ---------- */
+dialog.player{border:0;padding:0;background:transparent;max-width:min(1200px,92vw);width:100%;color:#fff}
+dialog.player::backdrop{background:rgba(8,10,14,.86)}
+.pbox{position:relative;aspect-ratio:16/9;background:#000;display:flex;align-items:center;justify-content:center}
+.pbox video{width:100%;height:100%;display:block}
+.pempty{font-family:var(--mono);font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.7)}
+.pbar{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0 0}
+.pbar h2{font-family:var(--serif);font-weight:400;font-size:20px;margin:0}
+.pclose{font-family:var(--mono);font-size:15px;text-transform:uppercase;color:rgba(255,255,255,.8);
+  background:none;border:0;padding:0;cursor:pointer}
+.pclose:hover{color:var(--accent)}
+
+footer{width:100%;display:flex;align-items:center;justify-content:center;
+  padding:20px 24px;border-top:1px solid var(--hairline)}
+.foot-in{max-width:1800px;width:100%;display:flex;align-items:center;
+  justify-content:space-between;gap:24px;flex-wrap:wrap}
+.foot-in h4,.foot-in a{font-family:var(--mono);font-size:15px;line-height:22.5px;
+  text-transform:uppercase;color:var(--muted);margin:0;font-weight:400;text-decoration:none}
+.foot-in a:hover{color:var(--accent)}
+.socials{display:flex;gap:24px;flex-wrap:wrap}
+.heart{color:var(--accent)}
+
+#cur{display:none}
+@media (hover:hover) and (pointer:fine){
+  body.cursor-on,body.cursor-on *{cursor:none!important}
+  body.cursor-on #cur{display:block}
+  #cur{position:fixed;top:0;left:0;width:13px;height:13px;border-radius:50%;
+    background:var(--accent);pointer-events:none;z-index:99;
+    transform:translate3d(-50px,-50px,0);transition:width .18s,height .18s,opacity .18s;will-change:transform}
+  body.cursor-on #cur.big{width:30px;height:30px;opacity:.55}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  body.cursor-on,body.cursor-on *{cursor:auto!important}
+  body.cursor-on #cur{display:none}
+}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+</style>
+
+<div id="cur"></div>
+
+<!-- shared grain filter, referenced by every tile -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="mg-grain" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="1.17" numOctaves="2" seed="2" stitchTiles="stitch" result="t"></feTurbulence><feColorMatrix type="saturate" values="0" in="t" result="c"></feColorMatrix><feComponentTransfer in="c" result="ct"><feFuncR type="linear" slope="3"></feFuncR><feFuncG type="linear" slope="3"></feFuncG><feFuncB type="linear" slope="3"></feFuncB></feComponentTransfer><feColorMatrix in="ct" type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 19 -11"></feColorMatrix></filter></defs></svg>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="/">
+      <h4 class="nm">Hashim</h4>
+      <h4 class="rl">Product Owner + Engineer</h4>
+    </a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="/#work">Work</a>
+      <a href="/motion/" aria-current="page">Motion</a>
+      <a href="/#about">About</a>
+      <a href="/#resume">Resume</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobnav"><span></span></button>
+  </div>
+  <div class="mobnav" id="mobnav">
+    <a href="/#work">Work</a><a href="/motion/">Motion</a><a href="/#about">About</a><a href="/#resume">Resume</a>
+  </div>
+</header>
+
+<div class="shell">
+<main>
+
+  <div class="rowgrid">
+    <h1>Motion, built<br>like <em>software</em>.</h1>
+    <p class="lede">Launch films, logo stings, explainers and social reels, animated in code so every frame can be versioned, re-cut and re-rendered.</p>
+  </div>
+
+  <div class="filters" role="group" aria-label="Filter by type">
+    <button type="button" data-f="all" aria-pressed="true">All</button>
+    <button type="button" data-f="launch" aria-pressed="false">Launch</button>
+    <button type="button" data-f="brand" aria-pressed="false">Brand</button>
+    <button type="button" data-f="explainer" aria-pressed="false">Explainer</button>
+    <button type="button" data-f="social" aria-pressed="false">Social</button>
+  </div>
+
+  <!--
+    Each tile: set data-src to the MP4 (and optionally data-preview to a short muted loop
+    shown on hover). Empty data-src = placeholder; the player says "coming soon".
+  -->
+  <div class="reels" id="reels">
+
+    <button type="button" class="reel" data-type="launch" data-title="Launch film" data-src="" data-preview="">
+      <div class="frame m1">
+        <svg class="grain" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="transparent" filter="url(#mg-grain)" style="mix-blend-mode:soft-light"></rect></svg>
+        <span class="play" aria-hidden="true"></span>
+        <span class="lbl">Placeholder</span><span class="lbl dur">0:45</span>
+      </div>
+      <div class="rmeta"><h3>Launch film</h3><span>Launch · 2026</span></div>
+    </button>
+
+    <button type="button" class="reel" data-type="brand" data-title="Logo sting" data-src="" data-preview="">
+      <div class="frame m2">
+        <svg class="grain" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="transparent" filter="url(#mg-grain)" style="mix-blend-mode:soft-light"></rect></svg>
+        <span class="play" aria-hidden="true"></span>
+        <span class="lbl">Placeholder</span><span class="lbl dur">0:08</span>
+      </div>
+      <div class="rmeta"><h3>Logo sting</h3><span>Brand · 2026</span></div>
+    </button>
+
+    <button type="button" class="reel" data-type="explainer" data-title="Product explainer" data-src="" data-preview="">
+      <div class="frame m3">
+        <svg class="grain" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="transparent" filter="url(#mg-grain)" style="mix-blend-mode:soft-light"></rect></svg>
+        <span class="play" aria-hidden="true"></span>
+        <span class="lbl">Placeholder</span><span class="lbl dur">1:30</span>
+      </div>
+      <div class="rmeta"><h3>Product explainer</h3><span>Explainer · 2026</span></div>
+    </button>
+
+    <button type="button" class="reel" data-type="social" data-title="Social reel" data-src="" data-preview="">
+      <div class="frame m4">
+        <svg class="grain" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="transparent" filter="url(#mg-grain)" style="mix-blend-mode:soft-light"></rect></svg>
+        <span class="play" aria-hidden="true"></span>
+        <span class="lbl">Placeholder</span><span class="lbl dur">0:20</span>
+      </div>
+      <div class="rmeta"><h3>Social reel</h3><span>Social · 2026</span></div>
+    </button>
+
+    <button type="button" class="reel" data-type="explainer" data-title="UI walkthrough" data-src="" data-preview="">
+      <div class="frame m5">
+        <svg class="grain" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="transparent" filter="url(#mg-grain)" style="mix-blend-mode:soft-light"></rect></svg>
+        <span class="play" aria-hidden="true"></span>
+        <span class="lbl">Placeholder</span><span class="lbl dur">1:05</span>
+      </div>
+      <div class="rmeta"><h3>UI walkthrough</h3><span>Explainer · 2026</span></div>
+    </button>
+
+    <button type="button" class="reel" data-type="brand" data-title="Kinetic type" data-src="" data-preview="">
+      <div class="frame m6">
+        <svg class="grain" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="transparent" filter="url(#mg-grain)" style="mix-blend-mode:soft-light"></rect></svg>
+        <span class="play" aria-hidden="true"></span>
+        <span class="lbl">Placeholder</span><span class="lbl dur">0:30</span>
+      </div>
+      <div class="rmeta"><h3>Kinetic type</h3><span>Brand · 2026</span></div>
+    </button>
+
+  </div>
+
+</main>
+</div>
+
+<dialog class="player" id="player" aria-labelledby="ptitle">
+  <div class="pbox" id="pbox"></div>
+  <div class="pbar"><h2 id="ptitle"></h2><button type="button" class="pclose" id="pclose">Close</button></div>
+</dialog>
+
+<footer>
+  <div class="foot-in">
+    <h4>Designed + coded with <span class="heart">♥</span> by Hashim</h4>
+    <div class="socials">
+      <a href="https://github.com/ElbiDigital229">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var burger=document.getElementById('burger'), mob=document.getElementById('mobnav');
+  if(burger&&mob){
+    burger.addEventListener('click',function(){
+      var open=mob.classList.toggle('open');
+      burger.setAttribute('aria-expanded',open?'true':'false');
+      burger.setAttribute('aria-label',open?'Close menu':'Open menu');
+    });
+  }
+
+  /* filter */
+  var fbtns=document.querySelectorAll('.filters button'), reels=document.querySelectorAll('.reel');
+  fbtns.forEach(function(b){
+    b.addEventListener('click',function(){
+      var f=b.getAttribute('data-f');
+      fbtns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+      reels.forEach(function(r){r.hidden=!(f==='all'||r.getAttribute('data-type')===f);});
+    });
+  });
+
+  /* hover preview (only when data-preview is set) */
+  reels.forEach(function(r){
+    var src=r.getAttribute('data-preview'); if(!src||reduce) return;
+    var v=document.createElement('video');
+    v.muted=true;v.loop=true;v.playsInline=true;v.preload='none';v.src=src;v.style.opacity='0';
+    r.querySelector('.frame').appendChild(v);
+    r.addEventListener('mouseenter',function(){v.style.opacity='1';v.play().catch(function(){});});
+    r.addEventListener('mouseleave',function(){v.pause();v.style.opacity='0';});
+  });
+
+  /* player */
+  var dlg=document.getElementById('player'), box=document.getElementById('pbox'), ttl=document.getElementById('ptitle');
+  function close(){ box.innerHTML=''; if(dlg.open) dlg.close(); }
+  reels.forEach(function(r){
+    r.addEventListener('click',function(){
+      var src=r.getAttribute('data-src');
+      ttl.textContent=r.getAttribute('data-title');
+      if(src){
+        var v=document.createElement('video');
+        v.src=src;v.controls=true;v.autoplay=true;v.playsInline=true;
+        box.appendChild(v);
+      }else{
+        var e=document.createElement('span'); e.className='pempty'; e.textContent='Video coming soon';
+        box.appendChild(e);
+      }
+      dlg.showModal();
+    });
+  });
+  document.getElementById('pclose').addEventListener('click',close);
+  dlg.addEventListener('close',function(){ box.innerHTML=''; });
+  dlg.addEventListener('click',function(e){ if(e.target===dlg) close(); });
+
+  /* cursor */
+  var fine=window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+  if(fine&&!reduce){
+    document.body.classList.add('cursor-on');
+    var cur=document.getElementById('cur'),x=-50,y=-50,tick=false;
+    window.addEventListener('mousemove',function(e){
+      x=e.clientX;y=e.clientY;
+      if(!tick){tick=true;requestAnimationFrame(function(){
+        cur.style.transform='translate3d('+(x-6.5)+'px,'+(y-6.5)+'px,0)';tick=false;});}
+    },{passive:true});
+    document.addEventListener('mouseover',function(e){
+      var t=e.target.closest&&e.target.closest('a, button');
+      if(t) cur.classList.add('big'); else cur.classList.remove('big');
+    });
+  }
+})();
+</script>
